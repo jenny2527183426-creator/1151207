@@ -1,1 +1,382 @@
-大家好，我是陳姿璇。
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="認識二十四節氣，了解春夏秋冬的氣候與自然變化。">
+<title>認識二十四節氣</title>
+
+<style>
+:root {
+  --green: #527765;
+  --dark: #294438;
+  --bg: #fbfaf5;
+  --card: #ffffff;
+  --text: #35443b;
+  --muted: #78847c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+}
+
+header {
+  text-align: center;
+  padding: 55px 20px;
+  background: linear-gradient(135deg, #e8f0e8, #f7eddb);
+}
+
+header h1 {
+  font-size: 2.6rem;
+  color: var(--dark);
+  margin: 10px 0;
+}
+
+header p {
+  color: #65766b;
+}
+
+main {
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.intro {
+  max-width: 760px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.intro strong {
+  color: var(--green);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.filters button {
+  padding: 9px 20px;
+  border: 1px solid #dfe5dc;
+  border-radius: 30px;
+  background: white;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: var(--green);
+  color: white;
+}
+
+.season {
+  margin: 35px 0;
+}
+
+.season h2 {
+  color: var(--dark);
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #e6e9e1;
+  border-radius: 14px;
+  padding: 18px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px #0000000c;
+}
+
+.card h3 {
+  margin: 0;
+  color: var(--green);
+  font-size: 1.15rem;
+}
+
+.card .date {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.note {
+  margin-top: 35px;
+  padding: 20px;
+  background: #f3efe3;
+  border-left: 4px solid #d9a85d;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌿 認識二十四節氣</h1>
+  <p>跟著太陽的腳步，認識一年四季的變化</p>
+</header>
+
+<main>
+
+<section class="intro">
+  <p>
+    <strong>二十四節氣</strong>是古人根據太陽在黃道上的位置，
+    將一年劃分為二十四個時節的方法。
+    每個節氣約相隔半個月，反映季節、氣候與自然環境的變化，
+    也是傳統農業生活的重要參考。
+  </p>
+  <p>以下日期為大約時間，每年實際交節日期可能略有不同。</p>
+</section>
+
+<nav class="filters">
+  <button class="active" data-filter="all">全部節氣</button>
+  <button data-filter="spring">🌱 春季</button>
+  <button data-filter="summer">☀️ 夏季</button>
+  <button data-filter="autumn">🍂 秋季</button>
+  <button data-filter="winter">❄️ 冬季</button>
+</nav>
+
+<div id="seasons">
+
+<!-- 春季 -->
+<section class="season" data-season="spring">
+<h2>🌱 春季｜萬物萌發</h2>
+<div class="cards">
+
+<div class="card">
+<h3>立春</h3><span class="date">約 2/4</span>
+<p>春天開始，氣溫逐漸回暖，萬物準備甦醒。</p>
+</div>
+
+<div class="card">
+<h3>雨水</h3><span class="date">約 2/19</span>
+<p>降雨逐漸增加，滋潤土地，春意漸濃。</p>
+</div>
+
+<div class="card">
+<h3>驚蟄</h3><span class="date">約 3/6</span>
+<p>春雷乍響，氣溫回升，昆蟲開始活動。</p>
+</div>
+
+<div class="card">
+<h3>春分</h3><span class="date">約 3/21</span>
+<p>春季中段，白天與黑夜時間大致相等。</p>
+</div>
+
+<div class="card">
+<h3>清明</h3><span class="date">約 4/5</span>
+<p>天氣清爽明朗，是掃墓與踏青的時節。</p>
+</div>
+
+<div class="card">
+<h3>穀雨</h3><span class="date">約 4/20</span>
+<p>春雨滋潤農作物，春季逐漸接近尾聲。</p>
+</div>
+
+</div>
+</section>
+
+<!-- 夏季 -->
+<section class="season" data-season="summer">
+<h2>☀️ 夏季｜日照增長</h2>
+<div class="cards">
+
+<div class="card">
+<h3>立夏</h3><span class="date">約 5/6</span>
+<p>夏季開始，氣溫逐漸升高。</p>
+</div>
+
+<div class="card">
+<h3>小滿</h3><span class="date">約 5/21</span>
+<p>穀物籽粒開始飽滿，但還未完全成熟。</p>
+</div>
+
+<div class="card">
+<h3>芒種</h3><span class="date">約 6/6</span>
+<p>有芒作物進入成熟與播種的時節。</p>
+</div>
+
+<div class="card">
+<h3>夏至</h3><span class="date">約 6/21</span>
+<p>北半球白晝最長、黑夜最短的一天前後。</p>
+</div>
+
+<div class="card">
+<h3>小暑</h3><span class="date">約 7/7</span>
+<p>天氣開始炎熱，但還未到最熱的時候。</p>
+</div>
+
+<div class="card">
+<h3>大暑</h3><span class="date">約 7/23</span>
+<p>一年中通常相當炎熱的時節，注意防暑。</p>
+</div>
+
+</div>
+</section>
+
+<!-- 秋季 -->
+<section class="season" data-season="autumn">
+<h2>🍂 秋季｜暑氣漸退</h2>
+<div class="cards">
+
+<div class="card">
+<h3>立秋</h3><span class="date">約 8/8</span>
+<p>秋季開始，但天氣通常仍然炎熱。</p>
+</div>
+
+<div class="card">
+<h3>處暑</h3><span class="date">約 8/23</span>
+<p>暑氣逐漸消退，早晚可能開始轉涼。</p>
+</div>
+
+<div class="card">
+<h3>白露</h3><span class="date">約 9/8</span>
+<p>夜間氣溫下降，清晨較容易看見露水。</p>
+</div>
+
+<div class="card">
+<h3>秋分</h3><span class="date">約 9/23</span>
+<p>秋季中段，白天與黑夜時間大致相等。</p>
+</div>
+
+<div class="card">
+<h3>寒露</h3><span class="date">約 10/8</span>
+<p>氣溫進一步下降，露水帶有寒意。</p>
+</div>
+
+<div class="card">
+<h3>霜降</h3><span class="date">約 10/23</span>
+<p>天氣轉冷，寒冷地區可能開始出現霜。</p>
+</div>
+
+</div>
+</section>
+
+<!-- 冬季 -->
+<section class="season" data-season="winter">
+<h2>❄️ 冬季｜寒冷蓄積</h2>
+<div class="cards">
+
+<div class="card">
+<h3>立冬</h3><span class="date">約 11/7</span>
+<p>冬季開始，天氣逐漸轉冷。</p>
+</div>
+
+<div class="card">
+<h3>小雪</h3><span class="date">約 11/22</span>
+<p>寒意增加，部分寒冷地區可能開始降雪。</p>
+</div>
+
+<div class="card">
+<h3>大雪</h3><span class="date">約 12/7</span>
+<p>氣候更冷，寒冷地區降雪機會增加。</p>
+</div>
+
+<div class="card">
+<h3>冬至</h3><span class="date">約 12/22</span>
+<p>北半球白晝最短、黑夜最長的一天前後，民間有吃湯圓的習俗。</p>
+</div>
+
+<div class="card">
+<h3>小寒</h3><span class="date">約 1/6</span>
+<p>寒冷程度增加，逐漸進入一年中寒冷的時期。</p>
+</div>
+
+<div class="card">
+<h3>大寒</h3><span class="date">約 1/20</span>
+<p>傳統節氣中寒冷程度較高的時節，之後迎接立春。</p>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<aside class="note">
+<strong>📌 小知識：</strong>
+二十四節氣是依據太陽運行位置制定的曆法，
+並不是天氣預報。同一節氣在不同地區，
+實際氣溫、降雨與自然現象可能有所不同。
+</aside>
+
+</main>
+
+<footer>
+二十四節氣｜觀察自然，感受四季
+</footer>
+
+<script>
+const buttons = document.querySelectorAll(".filters button");
+const seasons = document.querySelectorAll(".season");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+
+    buttons.forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    seasons.forEach(season => {
+      season.hidden =
+        filter !== "all" &&
+        season.dataset.season !== filter;
+    });
+  });
+});
+</script>
+
+</body>
+</html>
